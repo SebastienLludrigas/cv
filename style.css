@@ -1,0 +1,695 @@
+/* CSS Design System - CV Sébastien Lludrigas */
+
+:root {
+    --primary-dark: #253342;       /* Bleu nuit foncé - En-tête et titres */
+    --secondary-blue: #7197B3;     /* Bleu-gris ardoise - Colonne droite */
+    --rust-red: #B33B24;           /* Rouge brique - Catégories compétences */
+    --text-dark: #222222;          /* Texte principal foncé */
+    --text-grey: #444444;          /* Descriptions */
+    --text-light-dark: #666666;    /* Dates et sous-titres */
+    --check-green: #4A9E74;        /* Vert pour les checkmarks */
+    --bg-white: #FFFFFF;
+    --bg-light: #F1F5F9;
+    
+    --font-body: 'Inter', sans-serif;
+    --font-title: 'Outfit', sans-serif;
+}
+
+/* RESET */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-light);
+    font-family: var(--font-body);
+    color: var(--text-dark);
+    line-height: 1.4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* CONTAINER (A4 FORMAT ON DESKTOP) */
+.cv-container {
+    width: 210mm;
+    min-height: 297mm;
+    background-color: var(--bg-white);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+.cv-header {
+    background-color: var(--primary-dark);
+    color: #FFFFFF;
+    padding: 30px 40px 120px 40px; /* Increased bottom padding to prevent left side clipping */
+    display: grid;
+    grid-template-columns: 1fr 1.15fr 140px;
+    gap: 20px;
+    align-items: start;
+    position: relative;
+    z-index: 10;
+    /* Diagonal bottom cut: slanting downwards from left to right - steep slant of 120px */
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 120px));
+}
+
+.header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 6px; /* Tight vertical stacking to keep content in the unclipped area */
+}
+
+.name {
+    font-family: var(--font-title);
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.75rem;
+    font-weight: 400;
+}
+
+.contact-item {
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.contact-item a {
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.contact-item a:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+}
+
+.header-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-top: 5px;
+}
+
+.job-title-main {
+    font-family: var(--font-title);
+    font-size: 2.1rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-start;
+    text-align: left;
+    width: 100%;
+    max-width: 280px;
+}
+
+.social-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 0.65rem;
+    font-weight: 400;
+    transition: opacity 0.2s;
+    word-break: break-all;
+}
+
+.social-link:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+}
+
+.icon-social {
+    width: 13px;
+    height: 13px;
+    color: rgba(255, 255, 255, 0.8);
+    flex-shrink: 0;
+}
+
+.header-right {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.photo-container {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    border: 3px solid #FFFFFF;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    background-color: var(--primary-dark);
+}
+
+.profile-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* MAIN CONTENT */
+.cv-main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 58% 42%;
+    position: relative;
+    z-index: 5;
+    margin-top: -120px; /* Slide under the header's steep diagonal */
+    background-color: var(--primary-dark); /* Dark blue color fills the area below column diagonals */
+}
+
+.cv-main::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 120px; /* Height increased to 120px to match the header slant and cover bottom */
+    background-color: var(--primary-dark);
+    clip-path: polygon(0 0, 100% 100%, 0 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.column-left {
+    padding: 55px 35px 20px 40px; /* Increased padding-top to 55px so EXPERIENCE box doesn't touch the slanted header */
+    position: relative;
+    z-index: 2;
+}
+
+.column-left::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #FFFFFF;
+    z-index: -1;
+    /* Slanted white background boundary - starts at 200px from bottom on left, 130px at divider */
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 130px), 0 calc(100% - 200px));
+}
+
+/* LEFT COLUMN CONTENT CONTAINERS */
+.column-left-dark,
+.column-left-light {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+.column-left-dark {
+    position: relative;
+    z-index: 1;
+}
+
+.column-left-light {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+    padding: 55px 35px 20px 40px; /* Matches parent padding for perfect text alignment */
+    /* Clips the white-text overlay to only show the part below the diagonal (200px left, 130px divider) */
+    clip-path: polygon(0 calc(100% - 200px), 100% calc(100% - 130px), 100% 100%, 0 100%);
+}
+
+/* White-text overrides for the light overlay column */
+.column-left-light,
+.column-left-light * {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+}
+
+.column-left-light .section-title {
+    background-color: #FFFFFF !important;
+    color: var(--primary-dark) !important;
+}
+
+.column-left-light .section-title .icon-wrapper svg {
+    color: var(--primary-dark) !important;
+    fill: var(--primary-dark) !important;
+}
+
+/* Specific override for Hobbies section in the light layer to keep it solid dark blue with white text and a thin border */
+.column-left-light .section-hobbies .section-title {
+    background-color: var(--primary-dark) !important;
+    color: #FFFFFF !important;
+    border: 1px solid #FFFFFF !important;
+}
+
+.column-left-light .section-hobbies .section-title .icon-wrapper svg {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+}
+
+/* Base style for Hobbies section title border to highlight it on the blue band */
+.section-hobbies .section-title {
+    border: 1px solid #FFFFFF;
+}
+
+
+/* RIGHT COLUMN */
+.column-right {
+    padding: 145px 30px 35px 30px; /* Increased bottom padding to 35px to push languages up */
+    position: relative;
+    z-index: 2;
+}
+
+.column-right::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--secondary-blue);
+    z-index: -1;
+    /* Slanted blue-grey background boundary - starts at 130px from bottom on left divider, 80px on right */
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 80px), 0 calc(100% - 130px));
+}
+
+/* RIGHT COLUMN CONTENT CONTAINERS */
+.column-right-dark,
+.column-right-light {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+}
+
+.column-right-dark {
+    position: relative;
+    z-index: 1;
+}
+
+.column-right-light {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+    padding: 145px 30px 35px 30px; /* Matches parent padding for perfect text alignment */
+    /* Clips the white-text overlay to only show the part below the diagonal (130px left divider, 80px right) */
+    clip-path: polygon(0 calc(100% - 130px), 100% calc(100% - 80px), 100% 100%, 0 100%);
+}
+
+/* White-text overrides for the light overlay column on the right side */
+.column-right-light,
+.column-right-light * {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+}
+
+.column-right-light .section-title {
+    background-color: #FFFFFF !important;
+    color: var(--primary-dark) !important;
+}
+
+.column-right-light .section-title .icon-wrapper svg {
+    color: var(--primary-dark) !important;
+    fill: var(--primary-dark) !important;
+}
+
+/* Specific overrides for right column overlay to maintain readability of badges and stars */
+.column-left-light .dividing-banner,
+.column-right-light .dividing-banner {
+    background-color: var(--bg-white) !important;
+    color: var(--primary-dark) !important;
+}
+
+.column-right-light .star-icon {
+    color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.column-right-light .star-icon.filled {
+    color: #FFFFFF !important;
+}
+
+/* Corner Diagonal moved to cv-main to span full width */
+
+/* SECTION HEADERS (RECTANGLES) */
+.section-title {
+    background-color: var(--primary-dark);
+    color: #FFFFFF;
+    font-family: var(--font-title);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    padding: 6px 14px 6px 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    width: fit-content;
+}
+
+.icon-wrapper {
+    width: 16px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+}
+
+.icon-wrapper svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* EXPERIENCE / FORMATION ITEMS */
+.experience-list, .formation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.experience-item, .formation-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.item-title {
+    font-family: var(--font-title);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 2px;
+}
+
+.company-name {
+    text-transform: uppercase;
+}
+
+.item-date {
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--text-light-dark);
+    margin-bottom: 6px;
+}
+
+.formation-hours {
+    font-size: 0.72rem;
+    font-style: italic;
+    color: var(--text-light-dark);
+    margin-bottom: 6px;
+}
+
+.item-details {
+    list-style: none;
+}
+
+.item-details li {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 4px;
+    font-size: 0.74rem;
+    line-height: 1.35;
+    color: var(--text-grey);
+}
+
+.item-details li:last-child {
+    margin-bottom: 0;
+}
+
+.check-icon {
+    color: var(--check-green);
+    font-weight: bold;
+    font-size: 0.85rem;
+    margin-right: 6px;
+    flex-shrink: 0;
+    line-height: 1.2;
+}
+
+.detail-text {
+    flex: 1;
+}
+
+/* HOBBIES */
+.hobbies-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.hobby-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.hobby-icon {
+    width: 18px;
+    height: 18px;
+    color: var(--primary-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.hobby-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.hobby-info {
+    flex: 1;
+}
+
+.hobby-name {
+    font-family: var(--font-title);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 1px;
+}
+
+.hobby-frequency {
+    font-size: 0.72rem;
+    color: var(--text-light-dark);
+}
+
+.hobby-desc {
+    font-size: 0.7rem;
+    line-height: 1.35;
+    color: var(--text-grey);
+}
+
+/* No specific styles needed for Lecture now as the entire column-left-light handles the diagonal transition */
+
+/* RIGHT COLUMN - TITLE SPECIFIC */
+.title-white {
+    margin-bottom: 10px;
+}
+
+/* DIVIDING WHITE BANNERS (TECHNIQUES / LANGUES) */
+.dividing-banner {
+    background-color: var(--bg-white);
+    color: var(--primary-dark);
+    font-family: var(--font-title);
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: 0.5px;
+    padding: 5px 22px;
+    margin-left: -55px; /* Overlaps vertical division line by ~25px */
+    display: inline-block;
+    width: fit-content;
+    position: relative;
+    z-index: 8;
+    box-shadow: -2px 3px 5px rgba(0, 0, 0, 0.05);
+}
+
+.divider-langues {
+    margin-top: 10px;
+}
+
+/* SKILLS SECTION & GROUPS */
+.skills-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.skill-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.skill-group-title {
+    color: var(--rust-red);
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    border-bottom: 1.5px solid var(--rust-red);
+    width: fit-content;
+    padding-bottom: 1px;
+}
+
+.skills-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.skill-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.skill-name {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+}
+
+/* STARS RATING */
+.rating-stars {
+    display: flex;
+    gap: 2px;
+}
+
+.star-icon {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.45); /* Transparent white/light blue for empty */
+}
+
+.star-icon.filled {
+    color: var(--primary-dark); /* Dark blue-navy for filled */
+}
+
+/* Languages block spacing */
+.languages-section {
+    margin-bottom: 30px; /* Pushes content away from bottom diagonal */
+}
+
+/* RESPONSIVE DESIGN (FOR MOBILE SCREENS) */
+@media (max-width: 768px) {
+    body {
+        padding: 0;
+    }
+    
+    .cv-container {
+        width: 100%;
+        height: auto;
+        box-shadow: none;
+    }
+    
+    .cv-header {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        clip-path: none; /* Disable diagonal for layout simplicity on mobile */
+        padding: 30px 20px;
+    }
+    
+    .header-left {
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+    }
+    
+    .header-center {
+        order: -1; /* Put job title at the very top */
+    }
+    
+    .social-links {
+        align-items: center;
+        text-align: center;
+    }
+    
+    .header-right {
+        justify-content: center;
+    }
+    
+    .cv-main {
+        grid-template-columns: 1fr;
+        margin-top: 0;
+    }
+    
+    .column-left {
+        padding: 30px 20px;
+    }
+    
+    .column-right {
+        padding: 30px 20px 50px 20px;
+    }
+    
+    .column-left::before {
+        clip-path: none;
+        background-color: #FFFFFF;
+    }
+    
+    .column-right::before {
+        clip-path: none;
+        background-color: var(--secondary-blue);
+    }
+    
+    .column-left-light,
+    .column-right-light {
+        display: none; /* Hide the white-text overlays on mobile since background is white */
+    }
+    
+    .dividing-banner {
+        margin-left: -20px; /* Align to the screen edge */
+        width: calc(100% + 40px);
+        padding-left: 20px;
+        box-shadow: none;
+    }
+}
+
+/* PRINT OPTIMIZATION (A4 SINGLE PAGE EXPORT) */
+@media print {
+    body {
+        background: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    
+    .cv-container {
+        width: 210mm;
+        height: 297mm;
+        margin: 0 !important;
+        box-shadow: none !important;
+        page-break-after: avoid;
+        page-break-inside: avoid;
+    }
+    
+    /* Ensure background colors are printed by default */
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}
